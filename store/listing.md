@@ -123,7 +123,7 @@ Route the audio of a browser tab to an audio output device the user chooses.
 - Do you sell data to third parties? No.
 - Is it used or transferred for purposes unrelated to the single purpose? No.
 - Is it used to determine creditworthiness? No.
-- Privacy policy URL: the hosted copy of `privacy-policy.md`.
+- Privacy policy URL: `https://<your-vercel-project>.vercel.app/privacy` (source: `../privacy.html`).
 
 ## Release
 

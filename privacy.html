@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pro Route — Privacy Policy</title>
+  <meta name="description" content="Pro Route stores your audio output device choice locally in Chrome. No servers, no analytics, no audio recorded." />
+  <link rel="icon" href="extension/icons/icon48.png" />
+  <style>
+    @font-face {
+      font-family: "DM Sans";
+      src: url("extension/fonts/dmsans-latin.woff2") format("woff2");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      --ink: #14161a;
+      --muted: #5d636e;
+      --line: #e9eaee;
+      --accent: #12a06f;
+      --cream: #f6f0e1;
+      --bg: #fbfbfd;
+      --sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(900px 600px at 12% 0%, #e9f7f0 0%, rgba(233, 247, 240, 0) 60%),
+        radial-gradient(760px 520px at 95% 100%, #f6f0e1 0%, rgba(246, 240, 225, 0) 55%),
+        var(--bg);
+      color: var(--ink);
+      font: 16px/1.65 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 56px 24px 80px; }
+    header { display: flex; align-items: center; gap: 14px; margin-bottom: 44px; }
+    .logo {
+      width: 46px; height: 46px; flex: none;
+      border-radius: 13px;
+      background: var(--cream);
+      display: grid; place-items: center;
+      box-shadow: inset 0 0 0 1px rgba(20, 22, 26, 0.06);
+    }
+    .logo img { width: 31px; height: auto; display: block; }
+    .brand { font-size: 17px; font-weight: 650; letter-spacing: -0.01em; }
+    .brand span { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
+    h1 { font-size: clamp(30px, 5vw, 40px); line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 8px; }
+    .updated { margin: 0 0 40px; color: var(--muted); font-size: 14px; }
+    h2 {
+      font-size: 13px; font-weight: 650; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--accent); margin: 40px 0 12px;
+    }
+    p { margin: 0 0 14px; }
+    ul { margin: 0 0 14px; padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    strong { font-weight: 650; }
+    .card {
+      background: #fff; border: 1px solid var(--line); border-radius: 16px;
+      padding: 22px 24px; margin: 18px 0; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03);
+    }
+    .card p:last-child { margin-bottom: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    th, td { text-align: left; padding: 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-weight: 650; width: 42%; padding-right: 16px; }
+    tr:last-child th, tr:last-child td { border-bottom: 0; }
+    code { font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; background: #f1f2f6; padding: 2px 5px; border-radius: 5px; }
+    a { color: #0b6b4b; text-decoration-color: #b9ddd0; text-underline-offset: 2px; }
+    footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo"><img src="extension/logo.svg" alt="" /></div>
+      <div class="brand">Pro Route<span>Per-tab audio routing for Chrome</span></div>
+    </header>
+
+    <main>
+      <h1>Privacy Policy</h1>
+      <p class="updated">Last updated 14 December 2026</p>
+
+      <p>
+        Pro Route is a Chrome extension that routes the audio of one browser tab to
+        the output device you choose. This policy describes exactly what the
+        extension handles. <strong>It has no servers and no analytics.</strong>
+      </p>
+
+      <h2>What the extension handles</h2>
+      <ul>
+        <li>
+          <strong>Your device choice, per site.</strong> The identifier and name of
+          the device you pick are saved in this browser's extension storage
+          (<code>chrome.storage.local</code>), keyed by the site's origin.
+        </li>
+        <li>
+          <strong>The origin of the active tab.</strong> Read when you open the
+          popup, so the saved device can be applied to that site.
+        </li>
+        <li>
+          <strong>Tab identifiers.</strong> Held in session storage
+          (<code>chrome.storage.session</code>) while a tab is being captured, so the
+          route can be updated or stopped.
+        </li>
+        <li>
+          <strong>Audio of a captured tab.</strong> Only when you press
+          <em>Tab capture</em>. It is routed directly to the output device you
+          selected. It is never recorded, stored, or transmitted.
+        </li>
+      </ul>
+
+      <h2>What it never does</h2>
+      <div class="card">
+        <ul>
+          <li>No data is sent to any server. The extension makes no network requests.</li>
+          <li>No audio is recorded, saved, or uploaded.</li>
+          <li>No analytics, crash reporting, advertising, or tracking.</li>
+          <li>No data is sold or shared with third parties.</li>
+          <li>
+            No access to page content beyond the tab's origin and the media elements
+            that routing requires.
+          </li>
+        </ul>
+      </div>
+
+      <h2>Permissions and why they exist</h2>
+      <table>
+        <tr><th>tabCapture</th><td>Capture the audio of the tab you choose.</td></tr>
+        <tr><th>offscreen</th><td>Keep audio routing alive after the popup closes.</td></tr>
+        <tr><th>storage</th><td>Save your device choice per site, locally.</td></tr>
+        <tr><th>tabs</th><td>Identify the current tab and notice when a routed tab closes.</td></tr>
+        <tr><th>notifications</th><td>Tell you when a route ends.</td></tr>
+        <tr>
+          <th>contentSettings</th>
+          <td>
+            Allow a site's origin to select an output device, which Chrome requires
+            for speaker selection. Set only after you pick a device, and reset to
+            &ldquo;ask&rdquo; when you press Stop.
+          </td>
+        </tr>
+      </table>
+
+      <h2>Retention and deletion</h2>
+      <p>
+        All data stays in your browser. It is removed when you uninstall the
+        extension or clear its data in Chrome. Per-site device choices are also
+        cleared when you press Stop for that site.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions about this policy:
+        <a href="mailto:[your email address]">[your email address]</a>.
+      </p>
+
+      <footer>
+        This policy applies to the Chrome Web Store listing
+        &ldquo;Pro Route — per-tab audio routing&rdquo;.
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

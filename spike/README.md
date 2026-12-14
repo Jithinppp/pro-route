@@ -13,7 +13,7 @@ Proves three things before we design anything. Not production code.
 Tells us what the dropdown looks like before any permission.
 
 **2. Grant mic + relist** — accept the prompt, check labels appear.
-This is the "one-time permission" Audio Router Switch mentions.
+This is the one-time grant Chrome requires before device names appear.
 
 **3. Capture this tab → device** — pick a non-default device first.
 Watch:

@@ -54,8 +54,8 @@ const notify = (id, message) =>
   });
 
 // setSinkId needs speaker-selection on the site's origin. Chrome only grants it
-// through a prompt the popup cannot host, so grant it explicitly per site — the
-// same route AudioPick takes — and hand it back on Stop.
+// through a prompt the popup cannot host, so grant it explicitly per site and
+// hand it back on Stop.
 const setMic = (primaryPattern, setting) =>
   new Promise((res, rej) =>
     chrome.contentSettings.microphone.set({ primaryPattern, setting }, () => {
