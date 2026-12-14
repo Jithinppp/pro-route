@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pro Route — send any tab's audio to any device</title>
+  <meta name="description" content="A Chrome extension that routes one tab's audio to the output device you choose. Two engines, one dropdown. No servers, no telemetry." />
+  <meta property="og:title" content="Pro Route" />
+  <meta property="og:description" content="Send any tab's audio to any output device — without muting it." />
+  <meta property="og:image" content="store/screenshot-1.png" />
+  <link rel="icon" href="extension/icons/icon48.png" />
+  <style>
+    @font-face {
+      font-family: "DM Sans";
+      src: url("extension/fonts/dmsans-latin.woff2") format("woff2");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      --ink: #14161a;
+      --muted: #5d636e;
+      --line: #e9eaee;
+      --accent: #12a06f;
+      --accent-ink: #0b6b4b;
+      --cream: #f6f0e1;
+      --bg: #fbfbfd;
+      --sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(1100px 620px at 8% -5%, #e6f7ef 0%, rgba(230, 247, 239, 0) 62%),
+        radial-gradient(900px 560px at 100% 8%, #f8f2e3 0%, rgba(248, 242, 227, 0) 58%),
+        var(--bg);
+      color: var(--ink);
+      font: 17px/1.6 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 650; letter-spacing: -0.01em; text-decoration: none; }
+    .mark {
+      width: 38px; height: 38px; border-radius: 11px; background: var(--cream);
+      display: grid; place-items: center;
+      box-shadow: inset 0 0 0 1px rgba(20, 22, 26, 0.06);
+    }
+    .mark img { width: 26px; height: auto; display: block; }
+    nav a.link { font-size: 15px; color: var(--muted); text-decoration: none; }
+    nav a.link:hover { color: var(--ink); }
+
+    header.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; padding: 56px 0 40px; }
+    .eyebrow { font-size: 12px; font-weight: 650; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 16px; }
+    h1 { font-size: clamp(38px, 5.4vw, 62px); line-height: 1.02; letter-spacing: -0.035em; margin: 0 0 20px; font-weight: 650; }
+    .lede { font-size: 18.5px; color: var(--muted); margin: 0 0 30px; max-width: 34ch; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      height: 46px; padding: 0 20px; border-radius: 11px;
+      font: 600 15px/1 var(--sans); text-decoration: none;
+      background: var(--accent); color: #fff;
+      box-shadow: 0 6px 18px -8px rgba(18, 160, 111, 0.7);
+      transition: filter 0.12s;
+    }
+    .btn:hover { filter: brightness(1.06); }
+    .btn.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05); }
+    .btn.ghost:hover { border-color: #d9dbe1; }
+    .meta { font-size: 13px; color: var(--muted); margin: 18px 0 0; }
+
+    .shot {
+      aspect-ratio: 0.82;
+      border-radius: 18px; overflow: hidden; background: #f7f8fa;
+      box-shadow: 0 48px 80px -40px rgba(16, 24, 40, 0.45), 0 0 0 1px rgba(16, 24, 40, 0.06);
+      transform: translateZ(0);
+    }
+    .shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+    section.why { padding: 26px 0 72px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card {
+      background: #fff; border: 1px solid var(--line); border-radius: 16px;
+      padding: 22px; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03);
+    }
+    .card h2 { font-size: 16px; margin: 0 0 6px; letter-spacing: -0.01em; }
+    .card p { margin: 0; font-size: 14.5px; color: var(--muted); line-height: 1.55; }
+
+    footer {
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
+      padding: 26px 0 40px; border-top: 1px solid var(--line);
+      font-size: 13.5px; color: var(--muted);
+    }
+    footer a { color: var(--accent-ink); text-decoration-color: #b9ddd0; text-underline-offset: 2px; }
+
+    @media (max-width: 900px) {
+      header.hero { grid-template-columns: 1fr; gap: 36px; padding-top: 28px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="/"><span class="mark"><img src="extension/logo.svg" alt="" /></span> Pro Route</a>
+      <a class="link" href="privacy">Privacy</a>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Chrome extension</p>
+        <h1>Send any tab's audio to any device.</h1>
+        <p class="lede">
+          Keep music in your headphones while a call plays on the speakers. Send a
+          tab into Loopback, BlackHole or a virtual cable — without muting it.
+        </p>
+        <div class="actions">
+          <a class="btn" href="https://chromewebstore.google.com/detail/pro-route/">Add to Chrome</a>
+          <a class="btn ghost" href="https://github.com/">View source</a>
+        </div>
+        <p class="meta">Chrome 116+ · no account · no servers · no telemetry</p>
+      </div>
+
+      <div class="shot"><img src="store/hero.png" alt="The Pro Route popup routing a tab to BlackHole 2ch" /></div>
+    </header>
+
+    <section class="why">
+      <div class="grid">
+        <div class="card">
+          <h2>Two engines</h2>
+          <p>Device switch keeps the page playing normally. Tab capture catches embeds, iframes and WebRTC — and adds 0–400% volume and L/R pan.</p>
+        </div>
+        <div class="card">
+          <h2>Built for long sessions</h2>
+          <p>The default engine has no stream to lose: nothing is captured, nothing is muted, and playback survives the extension updating.</p>
+        </div>
+        <div class="card">
+          <h2>Local by design</h2>
+          <p>Your device choice is stored per site in Chrome. No account, no analytics, and audio is never recorded or uploaded.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Pro Route</span>
+      <a href="privacy">Privacy policy</a>
+    </footer>
+  </div>
+</body>
+</html>

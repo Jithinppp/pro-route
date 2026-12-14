@@ -107,3 +107,26 @@ b { font-size: 30px; font-weight: 650; letter-spacing: -.03em; }
 `,
 );
 console.log(path.join(dir, '__shot-promo.html'));
+
+// Popup-only hero for the landing page (no marketing text baked in).
+fs.writeFileSync(
+  path.join(dir, '__shot-hero.html'),
+  `<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: "DM Sans"; src: url("fonts/dmsans-latin.woff2") format("woff2"); font-weight: 400 700; }
+html, body { margin: 0; width: 1200px; height: 900px; overflow: hidden; }
+body { display: grid; place-items: center;
+  background:
+    radial-gradient(900px 620px at 14% -8%, #e6f7ef 0%, rgba(230,247,239,0) 62%),
+    radial-gradient(760px 520px at 100% 100%, #f8f2e3 0%, rgba(248,242,227,0) 58%),
+    #fbfbfd; }
+.frame { width: 380px; height: 600px; border-radius: 18px; overflow: hidden;
+  background: #f7f8fa;
+  box-shadow: 0 60px 90px -42px rgba(16,24,40,.45), 0 0 0 1px rgba(16,24,40,.06);
+  transform: scale(1.35); transform-origin: center; }
+iframe { display: block; width: 380px; height: 100%; border: 0; }
+</style></head><body>
+  <div class="frame"><iframe src="__preview-capture.html"></iframe></div>
+</body></html>
+`,
+);
+console.log(path.join(dir, '__shot-hero.html'));
