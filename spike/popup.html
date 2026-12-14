@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>
+  body { font: 13px system-ui; width: 340px; padding: 10px; }
+  button { display: block; width: 100%; margin: 4px 0; padding: 6px; }
+  select { width: 100%; margin: 4px 0; }
+  pre { background: #f4f4f4; padding: 6px; max-height: 240px; overflow: auto; white-space: pre-wrap; }
+</style>
+<select id="devices"></select>
+<button id="list">1. List devices (no permission)</button>
+<button id="grant">2. Grant mic + relist (labels)</button>
+<button id="capture">3. Capture this tab → device</button>
+<button id="patch">4. Patch sinkId on this tab</button>
+<pre id="log"></pre>
+<script src="popup.js"></script>

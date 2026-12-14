@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "Audio Route Spike",
+  "version": "0.1",
+  "description": "Throwaway spike: tabCapture+setSinkId vs sink-id patching.",
+  "permissions": ["tabCapture", "offscreen", "scripting", "activeTab", "tabs", "storage"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "Audio Route Spike" }
+}
