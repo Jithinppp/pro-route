@@ -45,7 +45,8 @@ default speaker — that's the signature of a player the patch can't reach.
   captured, nothing is muted, and playback survives the extension being
   disabled or updated.
 - **Explicit failure, never silence.** A badge, a desktop notification, and a
-  close guard while capturing — so a dropped route is never a mystery.
+  close guard while capturing — so a dropped route is never a mystery. A dead
+  capture can be resumed from the popup in one click.
 - **One-time setup, then nothing.** Chrome only reveals device names after a
   single audio grant, which the extension walks you through once.
 - **Local only.** No account, no servers, no analytics.
@@ -55,7 +56,7 @@ default speaker — that's the signature of a player the patch can't reach.
 **From source (development):**
 
 ```sh
-git clone <your-repo-url> pro-route
+git clone https://github.com/Jithinppp/pro-route.git
 ```
 
 1. Open `chrome://extensions` and enable **Developer mode**
@@ -131,7 +132,7 @@ Build the store package:
 
 ```sh
 cd extension && rm -f ../store/pro-route-*.zip \
-  && zip -r -q ../store/pro-route-1.2.1.zip . -x '.*' && cd ..
+  && zip -r -q ../store/pro-route-1.2.2.zip . -x '.*' && cd ..
 ```
 
 Bump `version` in `extension/manifest.json` for every store upload.

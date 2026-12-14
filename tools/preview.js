@@ -31,7 +31,10 @@ window.chrome = {
     sendMessage: async () => ({ ok: true, want: 'bh', count: 2, playing: 1, sinks: ['bh', 'bh'] }),
     reload: async () => {},
   },
-  storage: { local: { get: async () => ({ siteDevices: { 'https://music.youtube.com': 'bh' } }) } },
+  storage: {
+    local: { get: async () => ({ siteDevices: { 'https://music.youtube.com': 'bh' } }) },
+    session: { get: async () => ({}), set: async () => {}, remove: async () => {} },
+  },
 };
 </script>
 <script src="popup.js"></script>`;

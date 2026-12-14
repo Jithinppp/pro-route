@@ -15,6 +15,7 @@ let route = null; // { engine:'capture', deviceId, gain, pan, startedAt }
 let siteDevice = null;
 let applied = null; // timestamp: the page confirmed a successful sinkId change
 let probe = null; // live report from the page: players, sinks, hand-off state
+let last = null; // a capture on this tab that ended: enough to offer Resume
 let devices = [];
 let ticker = null;
 let sending = false;
@@ -96,6 +97,7 @@ function render() {
           : 'This page cannot be routed';
 
   $('clear').hidden = !capturing && !siteDevice;
+  $('resume').hidden = !last || capturing;
   document.body.dataset.live = capturing ? '1' : '0';
 
   $('engineNote').textContent = capturing
@@ -146,12 +148,18 @@ async function refreshState() {
   if (!s) return;
   route = s.route ?? null;
   applied = s.applied ?? null;
+  if (!route) last = await readLast();
   probe = await probePage();
   if (s.error) setHint(s.error);
   else if (!route && siteDevice && siteDevice !== 'default' && !probe)
     setHint('This tab loaded before the extension did. Refresh it so the router can attach.', true);
   render();
 }
+
+const readLast = async () =>
+  tab?.id
+    ? ((await chrome.storage.session.get(`lastCapture:${tab.id}`))[`lastCapture:${tab.id}`] ?? null)
+    : null;
 
 async function probePage() {
   if (!tab?.id) return null;
@@ -223,6 +231,7 @@ async function startCapture() {
         pan: Number($('pan').value) / 100,
         startedAt: Date.now(),
       };
+      last = null;
       setHint('');
       return render();
     }
@@ -270,6 +279,22 @@ $('device').addEventListener('change', async () => {
     setTimeout(refreshState, 700);
   }
   render();
+});
+
+// Capture can only restart from a click, so put the old settings back first.
+function restoreLast() {
+  if (!last) return;
+  const match =
+    devices.find((d) => d.deviceId === last.deviceId) ??
+    (last.deviceLabel ? devices.find((d) => d.label === last.deviceLabel) : null);
+  selectDevice(match?.deviceId ?? last.deviceId ?? 'default');
+  $('vol').value = Math.round((last.gain ?? 1) * 100);
+  $('pan').value = Math.round((last.pan ?? 0) * 100);
+}
+
+$('resume').addEventListener('click', async () => {
+  restoreLast();
+  await startCapture();
 });
 
 $('grant').addEventListener('click', () => {
@@ -343,6 +368,7 @@ $('clear').addEventListener('click', async () => {
   const state = await send({ type: 'route:state', tabId: tab?.id }).catch(() => null);
   route = state?.route ?? null;
   applied = state?.applied ?? null;
+  if (!route) last = await readLast();
   if (state?.error) setHint(state.error);
 
   await loadDevices();

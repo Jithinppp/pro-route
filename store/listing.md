@@ -4,7 +4,7 @@ Everything to paste into the developer console. Assets live next to this file.
 
 ## Package
 
-- Upload `pro-route-1.2.1.zip` (manifest.json is at the zip root).
+- Upload `pro-route-1.2.2.zip` (manifest.json is at the zip root).
 - Bump `version` in `extension/manifest.json` before every re-upload; the store rejects duplicates and downgrades.
 
 ## Basic info
@@ -35,8 +35,8 @@ TAB CAPTURE
 - Takes the tab's audio through the extension and plays it into the chosen
   device. Catches embedded players, iframes and WebRTC that ignore the switch.
 - Adds volume from 0 to 400% and left/right pan.
-- Warns you before the captured page unloads, and notifies you if the route
-  dies.
+- Warns you before the captured page unloads, notifies you if the route dies,
+  and resumes it in one click from the popup.
 
 Both engines:
 - One dropdown: pick the device, done.

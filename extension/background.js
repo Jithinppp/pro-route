@@ -42,6 +42,21 @@ const ask = (msg) => chrome.runtime.sendMessage(msg).catch((e) => ({ error: Stri
 const armGuard = (tabId, on) =>
   chrome.tabs.sendMessage(Number(tabId), { type: 'arc:guard', on }, { frameId: 0 }).catch(() => {});
 
+const LAST = (tabId) => `lastCapture:${tabId}`;
+
+// A capture that died or was stopped can't resume itself: Chrome needs a click
+// for a new stream. Keep just enough to refill the popup and offer Resume.
+const remember = (tabId, route) =>
+  chrome.storage.session.set({
+    [LAST(tabId)]: {
+      deviceId: route.deviceId,
+      deviceLabel: route.deviceLabel ?? '',
+      gain: route.gain ?? 1,
+      pan: route.pan ?? 0,
+      endedAt: Date.now(),
+    },
+  });
+
 const closedTabs = new Set(); // tab closed by the user; capture:ended must not double-notify
 
 const notify = (id, message) =>
@@ -76,16 +91,20 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
     // Capture really stopped (tab closed, extension reloaded, stream ended).
     case 'capture:ended': {
       const wasClosed = closedTabs.delete(msg.tabId);
-      dropRoute(msg.tabId);
-      armGuard(msg.tabId, false);
-      setBadge(msg.tabId, '!');
-      chrome.action.setBadgeBackgroundColor({ tabId: msg.tabId, color: '#C0392B' }).catch(() => {});
-      if (!wasClosed) {
-        notify(
-          `ended-${msg.tabId}-${Date.now()}`,
-          'The tab you were routing stopped or its audio stream ended. Reopen Pro Route to route it again.',
-        );
-      }
+      (async () => {
+        const route = (await getRoutes())[msg.tabId];
+        if (route?.engine === 'capture' && !wasClosed) await remember(msg.tabId, route);
+        await dropRoute(msg.tabId);
+        await armGuard(msg.tabId, false);
+        await setBadge(msg.tabId, '!');
+        chrome.action.setBadgeBackgroundColor({ tabId: msg.tabId, color: '#C0392B' }).catch(() => {});
+        if (!wasClosed) {
+          notify(
+            `ended-${msg.tabId}-${Date.now()}`,
+            'The tab you were routing stopped or its audio stream ended. Open Pro Route to resume it in one click.',
+          );
+        }
+      })();
       return;
     }
 
@@ -144,10 +163,12 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
           await saveRoute(tabId, {
             engine: 'capture',
             deviceId: msg.deviceId,
+            deviceLabel: msg.deviceLabel ?? '',
             gain: msg.gain ?? 1,
             pan: msg.pan ?? 0,
             startedAt: Date.now(),
           });
+          await chrome.storage.session.remove(LAST(tabId));
           await setBadge(tabId, '●');
           await armGuard(tabId, true);
           reply({ ok: true });
@@ -177,6 +198,7 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
       (async () => {
         await ask({ type: 'offscreen:stop', tabId });
         await dropRoute(tabId);
+        await chrome.storage.session.remove(LAST(tabId)); // deliberate Stop: nothing to resume
         await armGuard(tabId, false);
         await setBadge(tabId, '');
         reply({ ok: true });
@@ -194,6 +216,7 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
           live = Array.isArray(status?.tabs) && status.tabs.includes(Number(tabId));
           if (!live) {
             // Offscreen doc died under us (long session, Chrome cleanup): state is stale.
+            await remember(tabId, route);
             await dropRoute(tabId);
             await armGuard(tabId, false);
             await setBadge(tabId, '');
@@ -214,6 +237,7 @@ chrome.tabs.onRemoved.addListener(async (tabId) => {
   await dropRoute(tabId);
   chrome.storage.session.remove(`sinkErr:${tabId}`);
   chrome.storage.session.remove(`sinkOk:${tabId}`);
+  chrome.storage.session.remove(LAST(tabId));
   ask({ type: 'offscreen:stop', tabId });
   if (route?.engine === 'capture') {
     notify(
