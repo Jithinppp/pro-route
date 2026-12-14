@@ -65,7 +65,10 @@ git clone https://github.com/Jithinppp/pro-route.git
    Chrome's prompt (or press **Finish setup** in the popup later)
 4. Open a tab with audio, click the toolbar icon, pick an output device
 
-**From the Chrome Web Store:** `<store link once published>`
+**From the zip (not on the Chrome Web Store yet):** download
+[`download/pro-route.zip`](download/pro-route.zip), unzip it, then **Load
+unpacked** the unzipped folder instead of `extension/`. Chrome shows a
+developer-mode warning at startup, and updates are manual.
 
 ## How it works
 
@@ -132,8 +135,11 @@ Build the store package:
 
 ```sh
 cd extension && rm -f ../store/pro-route-*.zip \
-  && zip -r -q ../store/pro-route-1.2.2.zip . -x '.*' && cd ..
+  && zip -r -q ../store/pro-route-1.2.2.zip . -x '.*' && cd .. \
+  && cp store/pro-route-1.2.2.zip download/pro-route.zip
 ```
+
+`download/pro-route.zip` is what the landing page's **Download .zip** button serves; refresh it on every release.
 
 Bump `version` in `extension/manifest.json` for every store upload.
 Publishing checklist: [`store/listing.md`](store/listing.md).

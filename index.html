@@ -91,6 +91,31 @@
     .card h2 { font-size: 16px; margin: 0 0 6px; letter-spacing: -0.01em; }
     .card p { margin: 0; font-size: 14.5px; color: var(--muted); line-height: 1.55; }
 
+    section.install { padding: 0 0 72px; }
+    .install-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 24px; margin: 0 0 18px; }
+    .install-head h2 { font-size: 22px; letter-spacing: -0.02em; margin: 0; font-weight: 650; }
+    .install-head p { margin: 0; color: var(--muted); font-size: 14.5px; max-width: 48ch; }
+    .steps {
+      list-style: none; margin: 0; padding: 0;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    }
+    .steps li {
+      display: flex; gap: 14px;
+      background: #fff; border: 1px solid var(--line); border-radius: 16px;
+      padding: 20px 22px; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03);
+    }
+    .steps .n {
+      width: 28px; height: 28px; flex: none; border-radius: 999px;
+      background: var(--cream); color: var(--accent-ink);
+      display: grid; place-items: center; font-size: 13px; font-weight: 650;
+    }
+    .steps .t { display: block; font-size: 15px; letter-spacing: -0.01em; margin-bottom: 4px; }
+    .steps p b { font-weight: 650; }
+    .steps code { white-space: nowrap; }
+    .steps p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.55; }
+    code { font: 12.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; background: #f1f2f6; padding: 2px 5px; border-radius: 5px; }
+    .warn { margin: 16px 0 0; font-size: 13px; color: var(--muted); }
+
     footer {
       display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center;
       padding: 26px 0 40px; border-top: 1px solid var(--line);
@@ -111,7 +136,7 @@
 
     @media (max-width: 900px) {
       header.hero { grid-template-columns: 1fr; gap: 36px; padding-top: 28px; }
-      .grid { grid-template-columns: 1fr; }
+      .grid, .steps { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -134,10 +159,10 @@
           tab into Loopback, BlackHole or a virtual cable — without muting it.
         </p>
         <div class="actions">
-          <a class="btn" href="https://chromewebstore.google.com/detail/pro-route/">Add to Chrome</a>
-          <a class="btn ghost" href="https://github.com/Jithinppp/pro-route">View source</a>
+          <a class="btn" href="download/pro-route.zip" download>Download for Chrome</a>
+          <a class="btn ghost" href="#install">How to install</a>
         </div>
-        <p class="meta">Chrome 116+ · no account · no servers · no telemetry</p>
+        <p class="meta">Chrome 116+ · free · no account · no servers · no telemetry</p>
       </div>
 
       <div class="shot"><img src="store/hero.png" alt="The Pro Route popup routing a tab to BlackHole 2ch" /></div>
@@ -158,6 +183,37 @@
           <p>Your device choice is stored per site in Chrome. No account, no analytics, and audio is never recorded or uploaded.</p>
         </div>
       </div>
+    </section>
+
+    <section class="install" id="install">
+      <div class="install-head">
+        <h2>Install from the zip</h2>
+        <p>Pro Route isn't on the Chrome Web Store yet. Chrome loads it directly — no account, no payment.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="n">1</span>
+          <div>
+            <b class="t">Download and unzip</b>
+            <p>Save <code>pro-route.zip</code> and unzip it anywhere.</p>
+          </div>
+        </li>
+        <li>
+          <span class="n">2</span>
+          <div>
+            <b class="t">Load it in Chrome</b>
+            <p>Open <code>chrome://extensions</code>, turn on <b>Developer mode</b>, click <b>Load unpacked</b> and pick the unzipped folder.</p>
+          </div>
+        </li>
+        <li>
+          <span class="n">3</span>
+          <div>
+            <b class="t">Allow audio access once</b>
+            <p>On the setup tab Chrome opens, click <b>Allow device access</b>. Then pick a device in the popup.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="warn">Unpacked extensions show a “developer mode extensions” warning when Chrome starts and don't update themselves — download the zip again for new versions.</p>
     </section>
 
     <footer>
